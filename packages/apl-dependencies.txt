@@ -1,7 +1,7 @@
 aplteam-OS-4.1.0
 aplteam-APLTreeUtils2-1.4.1
 aplteam-FilesAndDirs-7.1.1
-aplteam-HandleError-5.0.2
+aplteam-HandleError-5.0.3
 aplteam-WinSys-6.0.1
 aplteam-IniFiles-6.1.0
 aplteam-EventCodes-4.0.0
