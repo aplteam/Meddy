@@ -72,11 +72,11 @@ Note that the TOC offers a context menu command "Find in TOC..." for searching j
 CSS Style sheets
 ----------------
 
-Since version 4.0.0 Meddy uses the "Dark" style sheet by default for the preview. You can switch to a different one via the "Preferences" menu (= for all documents you are going to save). 
+Since version 5.3.0 Meddy uses the "Classic" style sheet by default for the preview. You can switch to a different one via the "Preferences" menu (= for all documents you are going to save). 
 
 However, changing the preferences only takes effect after the current document, if any, is re-opened.
 
-In case you had Meddy installed and used before "Dark" was invented (4.0.0) you might need to check in the "Preferences" dialog box which style sheet is selected. Choosing "Dark" is recommended.
+In case you had Meddy installed and used before "Classic" was invented (5.3.0) you might need to check in the "Preferences" dialog box which style sheet is selected. Choosing "Classic" or "Modern" is recommended.
 
 You can also embed a parameter into any markdown document explicitly defining the style sheet to be used. This is the recommended way to use your own taylor-made CSS.
 
@@ -311,8 +311,10 @@ Meddy is free software. It may be distributed freely but must not be sold. Also,
 Meddy was originally written by Kai Jaeger
 
 |Created     |2017-10-23|
-|Last Version|5.1.1     |
-|Last update |2026-08-09|
+|Last Version|5.3.0     |
+|Last update |2026-10-23|
+
+
 
 
 

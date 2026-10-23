@@ -16,7 +16,7 @@
  width←(⍕¨100×5+⍳12),⊂'none'
  parms.props←1 2⍴'Width'(⊂'SelItems'({0=+/⍵:(-≢⍵)↑1 ⋄ ⍵}width≡¨⊂n.∆Prefs.Width))
  def⍪←'Width' 'Max-width for preview'(⍕¨width)DT.DropDown ⍬ 1 1
- styleSheet←'Dark' 'MarkAPL' 'BlackOnWhite'
+ styleSheet←'Classic' 'Modern' 'Dark' 'MarkAPL' 'BlackOnWhite'
  parms.props⍪←'StyleSheet'(⊂'SelItems'(styleSheet≡¨⊂n.∆Prefs.StyleSheet))
  parms.onInitial←'OnInitialPreferences'
  def⍪←'StyleSheet' 'Default style-sheet set'styleSheet DT.DropDown 30 1 1

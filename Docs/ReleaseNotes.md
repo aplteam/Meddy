@@ -3,6 +3,10 @@
 
 # Release Notes 
 
+## 5.3.0 - 2026-10-23
+
+* New layouts: "Classic" (the new default) and "Modern".
+
 ## 5.2.0 - 2026-09-01
 
 * A race for the clipboard could crash Meddy, typically by executing Ctrl+V.
@@ -189,4 +193,5 @@
 * Bug fixes:
  
 * #22, #24, #27, #41, #40, #39, #34, #30, #32, #16, #29 fixed.
+
 
