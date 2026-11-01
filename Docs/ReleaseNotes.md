@@ -3,6 +3,12 @@
 
 # Release Notes 
 
+## 5.4.0 - 2026-11-01
+
+* New version of MarkAPL (16.0.0) is twice as fast and comes with a large list of improvements and bug fixes
+* Bug fixes
+  * Handling of style sheets was buggy
+
 ## 5.3.0 - 2026-10-23
 
 * New layouts: "Classic" (the new default) and "Modern".
@@ -193,5 +199,6 @@
 * Bug fixes:
  
 * #22, #24, #27, #41, #40, #39, #34, #30, #32, #16, #29 fixed.
+
 
 
