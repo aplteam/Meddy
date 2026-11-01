@@ -1,13 +1,11 @@
- {r}←SaveMarkdownAsHTML_(n filename);parms;html;ns;msg
- parms←MarkAPL.CreateParms
- parms.verbose←0
- parms.createFullHtmlPage←n.FullHtmlDocument.State
- :If parms.cssURL≡⎕NULL
- :OrIf 0=≢⎕NULL
-     parms.cssURL←MarkAPL.##.TatinVars.GetFullPath2AssetsFolder
+ {r}←SaveMarkdownAsHTML_(n filename);parms;html;ns;msg;markdown
+ (markdown n.∆parms.embeddedParms)←GetEmbeddedParmsAndRemoveFromMarkdown n.Markdown.Text
+ :If ~AllParmsAreOkay n n.∆parms.embeddedParms
+     :Return
  :EndIf
+ parms←GetConversionParms n
  #.CursorObj←1
- (html ns)←parms MarkAPL.Markdown2HTML,n.Markdown.Text
+ (html ns)←parms MarkAPL.Markdown2HTML⊆markdown
  #.CursorObj←0
  :If ~0=≢ns.report
      parms←G.Dialogs.CreateParmsForShowLongMsg
