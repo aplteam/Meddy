@@ -1,5 +1,5 @@
  n←Init n;msg;parms
- {}2035⌶'ScaledPixel'
+ SetDyalogPixelType 'ScaledPixel'
  EstablishRefs ⍬
  :If A.IsDevelopment
      F.PolishCurrentDir

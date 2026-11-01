@@ -1,0 +1,4 @@
+ SetDyalogPixelType←{
+⍝ Right argument is something like "ScaledPixel"
+     1:shy←2035⌶⍵
+ }
