@@ -11,6 +11,6 @@
  parms.checkLinks←1
  parms←parms InjectConfigFile n.myFile.filenameMarkdown
  parms.width←n.∆Prefs.Width
- parms.screenCSS←('Dark' 'MarkAPL' 'BlackOnWhite' 'Modern'⍳⊂n.∆Prefs.StyleSheet)⊃'Dark_screen.css' 'MarkAPL_screen.css' 'BlackOnWhite_screen.css' 'Modern_screen.css' 'Classic_screen.css'
- parms.printCSS←('Dark' 'MarkAPL' 'BlackOnWhite' 'Modern'⍳⊂n.∆Prefs.StyleSheet)⊃'Dark_print.css' 'MarkAPL_print.css' 'BlackOnWhite_print.css' 'Modern_print.css' 'Classic_print.css'
+ parms.screenCSS←n.∆Prefs.StyleSheet,'_screen.css'
+ parms.printCSS←n.∆Prefs.StyleSheet,'_print.css'
 ⍝Done

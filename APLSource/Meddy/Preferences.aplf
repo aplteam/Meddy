@@ -1,11 +1,13 @@
- {r}←Preferences n;parms;def;DT;result;width;Width;parms2;msg;flag;Done;styleSheet;StyleSheet;LeanpubExtensions;PortNo
+ {r}←Preferences n;parms;def;DT;result;width;Width;parms2;msg;Done;StyleSheet;LeanpubExtensions;PortNo;styleSheets;defaultCSS;options;styleSheetHasChanged
 ⍝ Allows the user to set the preferences
  r←⍬
+ styleSheets←GetStyleSheets ⍬
  parms←G.Input.CreateParms
  parms.addToCaption←'Preferences'
  parms.tips←0 2⍴⍬
  parms.tips⍪←'Width'('This affects only the preview.' 'You can set the width for your final' 'document with: [parm]:width=900')
- parms.tips⍪←'StyleSheet'('Select one style sheet:' 'Dark_[screen|print].css' 'MarkAPL_[screen|print].css' 'BlackAndWhite_[screen|print].css' 'Or specify your own set in the Markdown with [parm]:')
+ options←styleSheets,¨⊂'_[screen|print].css'
+ parms.tips⍪←'StyleSheet'((⊂'Select one style sheet:'),options,⊂'Or specify your own set in the Markdown with [parm]:')
  parms.tips⍪←'LeanPub'('See https://github.com/aplteam/MarkAPL' 'for details regarding LeanPub extensions.')
  parms.parent←n.∆Form
  parms.menubar←''
@@ -16,24 +18,33 @@
  width←(⍕¨100×5+⍳12),⊂'none'
  parms.props←1 2⍴'Width'(⊂'SelItems'({0=+/⍵:(-≢⍵)↑1 ⋄ ⍵}width≡¨⊂n.∆Prefs.Width))
  def⍪←'Width' 'Max-width for preview'(⍕¨width)DT.DropDown ⍬ 1 1
- styleSheet←'Classic' 'Modern' 'Dark' 'MarkAPL' 'BlackOnWhite'
- parms.props⍪←'StyleSheet'(⊂'SelItems'(styleSheet≡¨⊂n.∆Prefs.StyleSheet))
+ :If (⊂n.∆Prefs.StyleSheet)∊styleSheets
+     defaultCSS←styleSheets≡¨⊂n.∆Prefs.StyleSheet
+ :Else
+     defaultCSS←(≢styleSheets)↑1
+ :EndIf
+ parms.props⍪←'StyleSheet'(⊂'SelItems'(defaultCSS))
  parms.onInitial←'OnInitialPreferences'
- def⍪←'StyleSheet' 'Default style-sheet set'styleSheet DT.DropDown 30 1 1
+ def⍪←'StyleSheet' 'Default style-sheet set'styleSheets DT.DropDown 30 1 1
 ⍝ def⍪←'SaveOptionLabel' 'Together with the markdown:' ''DT.Label ⍬ 1 1
  def⍪←'LeanPub' 'Support LeanPub e&xtensions'n.∆Prefs.LeanpubExtensions DT.YesNo ⍬ 1 1
  ⍝TODO⍝ def⍪←'PortNo' 'Port number'n.∆Prefs.PortNo DT.Numeric 5 1 1    ⍝⍝⍝⍝⍝ When we support push
  :If ~0=≢result←n.∆globalParms parms G.Input.Run def
      Width←⊃(1⊃result[result[;0]⍳⊂'Width';])/width
-     StyleSheet←⊃(1⊃result[result[;0]⍳⊂'StyleSheet';])/styleSheet
+     StyleSheet←⊃(1⊃result[result[;0]⍳⊂'StyleSheet';])/styleSheets
      LeanpubExtensions←1⊃result[result[;0]⍳⊂'LeanPub';]
  ⍝TODO⍝      PortNo←1⊃result[result[;0]⍳⊂'PortNo';]                     ⍝⍝⍝⍝⍝ When we support push
- :AndIf Width StyleSheet≢n.∆Prefs.(Width StyleSheet)
-     flag←Width StyleSheet≢n.∆Prefs.(Width StyleSheet)
+ :AndIf Width StyleSheet LeanpubExtensions≢n.∆Prefs.(Width StyleSheet LeanpubExtensions)
      n.∆Prefs.Width←Width
+     styleSheetHasChanged←n.∆Prefs.StyleSheet≢StyleSheet
      n.∆Prefs.StyleSheet←StyleSheet
      n.∆Prefs.LeanpubExtensions←LeanpubExtensions
  ⍝TODO⍝      n.∆Prefs.PortNo←PortNo                                     ⍝⍝⍝⍝⍝ When we support push
      SavePrefsInRegistry n
+     :If 0<n.⎕NC'myFile'
+     :AndIf styleSheetHasChanged
+     :AndIf ~n.HidePreview.State
+         TellHowToRefresh''
+     :EndIf
  :EndIf
 ⍝Done

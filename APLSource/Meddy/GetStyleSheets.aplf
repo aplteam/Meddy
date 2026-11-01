@@ -1,0 +1,3 @@
+ r←GetStyleSheets dummy
+⍝ Returns the names of the style-sheet sets MarkAPL ships, like 'Classic', 'Dark' and 'Modern'.
+ r←(-≢'_screen')↓¨{⍵/⍨∨/¨(⊂'_screen')⍷¨⍵}¯4↓¨{⊃,/1↓⎕NPARTS ⍵}¨F.ListFiles2 MarkAPL.##.TatinVars.GetFullPath2AssetsFolder,'*.css'

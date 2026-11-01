@@ -1,0 +1,6 @@
+ {r}←TellHowToRefresh dummy;msg
+ r←⍬
+ #.CursorObj←0
+ msg←'For the stylesheet change to take effect, save the document with the new setting (Ctrl+S).'
+ 'How to refresh'ShowMeddyMsg msg
+⍝Done

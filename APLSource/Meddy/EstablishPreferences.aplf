@@ -15,5 +15,8 @@
      :EndTrap
      ⍎'n.∆Prefs.',prefName,'←value'
  :EndFor
+ :If ~(⊂n.∆Prefs.StyleSheet)∊GetStyleSheets ⍬     ⍝ A set from an older version of MarkAPL?
+     n.∆Prefs.StyleSheet←'Classic'
+ :EndIf
  SavePrefsInRegistry n
 ⍝Done
