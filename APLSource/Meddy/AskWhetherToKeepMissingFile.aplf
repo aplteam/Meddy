@@ -1,0 +1,7 @@
+ r←AskWhetherToKeepMissingFile n;parms;msg
+ parms←G.Dialogs.CreateParmsForYesOrNo
+ parms.addToCaption←'File not found'
+ msg←'This file is no longer on disk:' ''n.myFile.filenameMarkdown''
+ msg,←⊂'Keep it open? Saving it will then create it again.'
+ r←n.∆globalParms parms G.Dialogs.YesOrNo msg
+⍝Done

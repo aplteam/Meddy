@@ -1,0 +1,16 @@
+ r←OkayToOverwriteFile n;signature;text;parms;msg
+⍝ The timer may not have noticed a change yet, so this is checked right before saving.
+⍝ Returns 0 when another program changed the file and the user does not want to overwrite that.
+ r←1
+ :If 0<≢n.myFile.diskSignature
+ :AndIf n.myFile.diskSignature≢signature←GetFileSignature n.myFile.filenameMarkdown
+ :AndIf 0<≢signature
+ :AndIf ⎕NULL≢text←ReadDiskText n.myFile.filenameMarkdown
+ :AndIf text≢n.myFile.diskText
+     parms←G.Dialogs.CreateParmsForYesOrNo
+     parms.addToCaption←'File changed'
+     msg←'This file was changed by another program:' ''n.myFile.filenameMarkdown''
+     msg,←⊂'Overwrite it with your version?'
+     r←n.∆globalParms parms G.Dialogs.YesOrNo msg
+ :EndIf
+⍝Done

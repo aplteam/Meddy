@@ -1,0 +1,19 @@
+ {r}←n OnFileTimer msg;signature
+⍝ Notices when another program changes or removes the current document. A document that is
+⍝ not on disk yet has no signature and is not monitored. Questions wait until the user is back
+⍝ in the main window: the signature stays different until then.
+ r←⍬
+ :If 0<n.⎕NC'myFile'
+ :AndIf 0<≢n.myFile.diskSignature
+     signature←GetFileSignature n.myFile.filenameMarkdown
+     :If signature≢n.myFile.diskSignature
+     :AndIf IsMainFormInFront n
+         :If 0=≢signature
+             CheckOnMissingFile n
+         :Else
+             n.myFile.diskMissing←0
+             CheckOnChangedFile n signature
+         :EndIf
+     :EndIf
+ :EndIf
+⍝Done

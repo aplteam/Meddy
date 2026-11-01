@@ -1,0 +1,15 @@
+ {r}←ReloadFromDisk n;cursorWas
+ r←⍬
+ cursorWas←#.CursorObj
+ #.CursorObj←1
+ :If 0=ReadFile n cursorWas
+     n←InitialUndoRedoStack n
+     RefreshPreview n
+     n.Markdown.∆LastSavedVersion←n.Markdown.Text
+     RememberDiskState n
+     n.(Row Col).Caption←'Row:' 'Col:'
+     n.(Row Col).Text←'1'
+     ⎕NQ n.Markdown'GotFocus'
+ :EndIf
+ #.CursorObj←cursorWas
+⍝Done

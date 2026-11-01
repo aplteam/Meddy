@@ -9,7 +9,9 @@
          :Return
      :EndIf
      UpdateFilename n filename
-     :If 0≠rc←SaveText filename n.Markdown.Text
+     rc←SaveText filename n.Markdown.Text
+     RememberDiskState n
+     :If 0≠rc
          :Return
      :EndIf
      n.Markdown.∆LastSavedVersion←n.Markdown.Text

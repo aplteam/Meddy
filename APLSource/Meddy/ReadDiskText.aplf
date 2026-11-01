@@ -1,0 +1,7 @@
+ r←ReadDiskText filename
+⍝ Returns the content of `filename`, or ⎕NULL when it cannot be read right now.
+ r←⎕NULL
+ :Trap 19 22
+     r←⊃F.NGET filename
+ :EndTrap
+⍝Done

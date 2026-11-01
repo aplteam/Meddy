@@ -1,0 +1,8 @@
+ {r}←RememberDiskState n
+⍝ Records what the document looks like on disk, so that `OnFileTimer` can tell when another
+⍝ program changes it. To be called after every load and every save.
+ r←⍬
+ n.myFile.diskSignature←GetFileSignature n.myFile.filenameMarkdown
+ n.myFile.diskText←ReadDiskText n.myFile.filenameMarkdown
+ n.myFile.diskMissing←0
+⍝Done

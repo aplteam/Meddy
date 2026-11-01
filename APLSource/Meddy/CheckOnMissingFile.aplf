@@ -1,0 +1,19 @@
+ {r}←CheckOnMissingFile n;filename
+⍝ When the folder is not available either it might be a network problem, so nothing is reported.
+⍝ The file must be missing on two ticks because some editors save by deleting and renaming.
+ r←⍬
+ filename←n.myFile.filenameMarkdown
+ :If ⎕NEXISTS⊃⎕NPARTS filename
+ :AndIf ~⎕NEXISTS filename
+     :If n.myFile.diskMissing
+         n.myFile.(diskSignature diskMissing)←⍬ 0
+         :If AskWhetherToKeepMissingFile n
+             n.Markdown.∆LastSavedVersion←''     ⍝ Now it counts as unsaved
+         :Else
+             CloseMarkdown n
+         :EndIf
+     :Else
+         n.myFile.diskMissing←1
+     :EndIf
+ :EndIf
+⍝Done

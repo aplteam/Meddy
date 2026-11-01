@@ -1,0 +1,7 @@
+ r←GetFileSignature filename
+⍝ Returns size and timestamp of `filename`, or ⍬ when they cannot be established right now.
+ r←⍬
+ :Trap 19 22
+     r←2 3 ⎕NINFO filename
+ :EndTrap
+⍝Done

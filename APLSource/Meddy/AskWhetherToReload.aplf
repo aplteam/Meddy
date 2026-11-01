@@ -1,0 +1,10 @@
+ r←AskWhetherToReload n;parms;msg
+ parms←G.Dialogs.CreateParmsForYesOrNo
+ parms.addToCaption←'File changed'
+ msg←'This file was changed by another program:' ''n.myFile.filenameMarkdown''
+ :If MarkdownHasChanged n
+     msg,←'Reloading it means losing your unsaved changes, and that cannot be undone.' ''
+ :EndIf
+ msg,←⊂'Reload it from disk?'
+ r←n.∆globalParms parms G.Dialogs.YesOrNo msg
+⍝Done

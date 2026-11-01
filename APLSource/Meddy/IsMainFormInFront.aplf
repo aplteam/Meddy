@@ -1,0 +1,5 @@
+ r←IsMainFormInFront n;GetForegroundWindow
+⍝ Returns 1 when Meddy's main window is the active one: not another application, not a dialog.
+ ⎕NA'P user32|GetForegroundWindow'
+ r←n.∆Form.Handle=GetForegroundWindow
+⍝Done

@@ -65,4 +65,6 @@
  n.∆SpecialCharsForm←⍬
  1 ⎕NQ n.∆Form'Configure',n.∆Form.Posn,(n.∆Form.Size+1 0)
  n.∆Form.onKeyPress←'OnKeyPressInForm'
+ n.FileTimer←n.∆Form.⎕NEW'Timer'(('Interval' 2000)('Active'(~testFlag)))
+ n.FileTimer.onTimer←'OnFileTimer'n
 ⍝Done

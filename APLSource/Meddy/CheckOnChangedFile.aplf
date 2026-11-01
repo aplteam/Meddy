@@ -1,0 +1,16 @@
+ {r}←CheckOnChangedFile(n signature);text
+⍝ A changed timestamp alone is ignored: `git checkout` and sync tools cause that, for example.
+⍝ Remembering the new state before asking means that "No" won't ask again until the next change.
+ r←⍬
+ text←ReadDiskText n.myFile.filenameMarkdown
+ :If ⎕NULL≢text                     ⍝ Otherwise it's locked right now; the next tick tries again
+     :If text≡n.myFile.diskText
+         n.myFile.diskSignature←signature
+     :Else
+         n.myFile.(diskSignature diskText)←signature text
+         :If AskWhetherToReload n
+             ReloadFromDisk n
+         :EndIf
+     :EndIf
+ :EndIf
+⍝Done

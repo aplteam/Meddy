@@ -17,7 +17,12 @@
                  UpdateFilename n filename
              :EndIf
          :EndIf
+         :If ~OkayToOverwriteFile n
+             carryOnFlag←1
+             :Return
+         :EndIf
          carryOnFlag←0≠SaveText n.myFile.filenameMarkdown n.Markdown.Text
+         RememberDiskState n
          :If n.myFile.saveHtml
              SaveHTML n
          :EndIf

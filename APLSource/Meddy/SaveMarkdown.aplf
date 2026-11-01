@@ -3,8 +3,12 @@
  :If n.myFile.firstFlag
      SaveMarkdownAs n
  :Else
+     :If ~OkayToOverwriteFile n
+         :Return
+     :EndIf
      RefreshPreview n
      SaveText n.myFile.filenameMarkdown n.Markdown.Text
+     RememberDiskState n
      n.Markdown.∆LastSavedVersion←n.Markdown.Text
      :If IsPresentation n
          SaveMarkdownAsPresentation n n.myFile.filenameHtml

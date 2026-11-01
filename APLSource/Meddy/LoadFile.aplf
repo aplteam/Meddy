@@ -40,6 +40,7 @@
      ToggleControlsAndCommands n 1
      {}n AddFileToRecentFileList n.myFile.filenameMarkdown
      n.Markdown.∆LastSavedVersion←n.Markdown.Text
+     RememberDiskState n
      #.CursorObj←saveCursor
      n.(Row Col).Caption←'Row:' 'Col:'
      n.(Row Col).Text←'1'

@@ -5,3 +5,6 @@
  myFile.filenameMarkdown←GetTempFilenameForMeddy'.md'
  myFile.isTempFile←1
  myFile.filenameHtml←''
+ myFile.diskSignature←⍬
+ myFile.diskText←''
+ myFile.diskMissing←0
