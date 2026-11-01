@@ -17,7 +17,6 @@
          :EndIf
          n.myFile.filenameHtml←filename
          n.myFile.saveHtml←1
-         n.∆Menubar.export.Active←0
          WriteToStatusbar n('HTML saved: ',filename)
      :EndIf
  :EndIf

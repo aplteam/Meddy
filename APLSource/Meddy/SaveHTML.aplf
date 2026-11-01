@@ -3,7 +3,6 @@
  r←0
  :Trap 0
      (⊂,n.HTML.Text)F.NPUT n.myFile.filenameHtml 1
-     n.∆Menubar.export.Active←0
  :Else
      TellFileSaveError n.myFile.filenameHtml
      r←⎕EN

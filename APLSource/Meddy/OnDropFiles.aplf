@@ -8,6 +8,5 @@
      0=filename LoadFile n:0
      n.myFile.firstFlag←0
      n.myFile.isTempFile←0
-     n.∆Menubar.export.Active←0
      0
  }

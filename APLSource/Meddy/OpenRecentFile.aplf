@@ -7,7 +7,6 @@
      :EndIf
      n.myFile.firstFlag←0
      n.myFile.isTempFile←0
-     n.∆Menubar.export.Active←0
  :Else
      parms←G.Dialogs.CreateParmsForYesOrNo
      parms.addToCaption←'Open recent file'
