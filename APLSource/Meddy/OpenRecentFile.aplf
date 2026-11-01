@@ -3,7 +3,6 @@
      n.myFile←CreateMyFileObject ⍬
      n.myFile.filenameMarkdown←filename
      :If 0=LoadFile n
-         n.⎕EX'myFile'
          :Return
      :EndIf
      n.myFile.firstFlag←0

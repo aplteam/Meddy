@@ -40,6 +40,7 @@
              WriteToStatusbar n''
              success←0
              {}TellErrorWhileConvertingMarkdown m
+             {}ResetAfterError⍣newFlag⊣n
              :Return
          :EndTrap
          n.HTML.∆HTML←html←,¨html

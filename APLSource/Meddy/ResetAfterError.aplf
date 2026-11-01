@@ -10,6 +10,6 @@
  n.∆Hits←⍬
  n.∆LastSelText←(1 1)(1 1)
  n.Markdown.⎕EX'∆LastSavedVersion'
- 0{⍵.AcceptFiles←⍺}¨{⍵[;0]}n.∆List'SubForm'
+ 1{⍵.AcceptFiles←⍺}¨{⍵[;0]}n.∆List'SubForm'
  '↑'n.∆CommitUndoRedo 0  ⍝ Clear
 ⍝Done

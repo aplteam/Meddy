@@ -10,9 +10,10 @@
          n.myFile←CreateMyFileObject ⍬
          :If n.myFile.isTempFile
              n.myFile.filenameMarkdown←filename
-             LoadFile n
-             n.myFile.firstFlag←0
-             n.myFile.isTempFile←0
+             :If LoadFile n
+                 n.myFile.firstFlag←0
+                 n.myFile.isTempFile←0
+             :EndIf
          :EndIf
      :Else
          :If A.IsDevelopment

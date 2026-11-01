@@ -47,4 +47,7 @@
      0{⍵.AcceptFiles←⍺}¨{⍵[;0]}n.∆List'SubForm'
      ⎕NQ n.Markdown'GotFocus'
  :EndIf
+ :If ~success
+     n.⎕EX'myFile'      ⍝ No document is open, and callers rely on that
+ :EndIf
 ⍝Done

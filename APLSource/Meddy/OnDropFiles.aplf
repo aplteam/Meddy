@@ -5,7 +5,7 @@
      n←GetRef2n⊃⍵
      1≠≢2⊃⍵:⍬⊢ShowMeddyMsg'Meddy can only process one file at the time per drag-and-drop.'
      filename←⊃2⊃⍵
-     {}filename LoadFile n
+     0=filename LoadFile n:0
      n.myFile.firstFlag←0
      n.myFile.isTempFile←0
      n.∆Menubar.export.Active←0
