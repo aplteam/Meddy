@@ -42,6 +42,7 @@
              :EndTrap
              :If okay
                  RefreshToc n
+                 (⊂,MakeUrlsAbsolute html)⎕NPUT n.IE.IEobject.∆Filename 1   ⍝ So that a reload in the browser control (Ctrl+F5) shows the same
              :EndIf
              :Trap 0
                  :If ~((⎕UCS 10)A.Split n.IE.IEobject.Document.head.innerHTML){(∧/⍺∊⍵)∧∧/⍵∊⍺}(GetHead html)  ⍝ Any change in <head>?!
