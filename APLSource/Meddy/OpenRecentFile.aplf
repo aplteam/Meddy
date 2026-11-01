@@ -2,7 +2,10 @@
  :If F.Exists filename
      n.myFile←CreateMyFileObject ⍬
      n.myFile.filenameMarkdown←filename
-     LoadFile n
+     :If 0=LoadFile n
+         n.⎕EX'myFile'
+         :Return
+     :EndIf
      n.myFile.firstFlag←0
      n.myFile.isTempFile←0
      n.∆Menubar.export.Active←0

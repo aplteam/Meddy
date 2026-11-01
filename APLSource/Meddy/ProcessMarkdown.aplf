@@ -33,9 +33,12 @@
          :Else
              qdmx←⎕DMX
              m←''
-             m,←⊂'Converting to HTML failed, input appears not to be valid Markdown.'
+             m,←⊂'Converting to HTML failed:'
              m,←⊂''
-             m,←⊂'(',qdmx.EM,')'
+             m,←⊂'(',(⊃{0=≢⍵:⍺ ⋄ ⍵}/qdmx.(EM Message)),')'
+             #.CursorObj←0
+             WriteToStatusbar n''
+             success←0
              {}TellErrorWhileConvertingMarkdown m
              :Return
          :EndTrap
