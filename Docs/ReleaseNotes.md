@@ -6,8 +6,14 @@
 ## 5.4.0 - 2026-11-01
 
 * New version of MarkAPL (16.0.0) is twice as fast and comes with a large list of improvements and bug fixes
+* Packages updated: `PresentAPL` and `APLGUI`
+* Meddy now notices when another program changes or removes the file that is open, and asks what to do: reload it, or keep it open when it is gone. It also asks before saving would overwrite such a change.
 * Bug fixes
   * Handling of style sheets was buggy
+  * A file that could not be read or converted could crash Meddy or leave it with a half-loaded document
+  * "Save HTML" ignored the selected style sheet and width
+  * "Save HTML" was not available after opening a file via "Recent files" or drag-and-drop, or after saving the HTML
+  * Ctrl+F5 in the preview went back to the width, style sheet and text the document had when it was loaded
 
 ## 5.3.0 - 2026-10-23
 
