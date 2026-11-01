@@ -1,0 +1,4 @@
+ MemoryManagerStatistics←{
+     ⍝ 2000⌶0 is a "quick" ⎕WA: no garbage collection
+     1:shy←2000⌶⍵
+ }

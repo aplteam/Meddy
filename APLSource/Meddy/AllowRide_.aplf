@@ -22,12 +22,12 @@
              ⎕OFF 106   ⍝ means: "Conga DLL is missing"
          :EndIf
      :Else
-         {}3502⌶0
-         rc←3502⌶'Serve::',⍕port
+         ManageRideConnections 0
+         rc←ManageRideConnections'Serve::',⍕port
          :If rc≠0
              11 ⎕SIGNAL⍨'Ride error when resetting connection string to "',('Serve::',⍕port)'"; RC=',⍕rc
          :EndIf
-         rc←3502⌶1
+         rc←ManageRideConnections 1
          :If ~rc∊0 ¯1
              :If 64≠rc
                  11 ⎕SIGNAL⍨'Another application seems to use port ',(⍕port),'; RC=',⍕rc
