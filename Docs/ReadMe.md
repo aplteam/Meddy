@@ -311,17 +311,6 @@ Meddy is free software. It may be distributed freely but must not be sold. Also,
 Meddy was originally written by Kai Jaeger
 
 |Created     |2017-10-23|
-|Last Version|5.3.0     |
-|Last update |2026-10-23|
-
-
-
-
-
-
-
-
-
-
-
+|Last Version|5.4.0     |
+|Last update |2026-11-03|
 
