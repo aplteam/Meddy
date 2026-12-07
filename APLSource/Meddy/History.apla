@@ -1,5 +1,7 @@
 (
- '* 5.4.0 - 2026-11-01'
+ '* 5.4.0 - 2026-12-06'
+ '  * Packages updated, in particular MarkAPL, which brings significant improvements for its CSS.'
+ '* 5.4.0 - 2026-11-03'
  '  * New version of MarkAPL (16.0.0): is twice as fast & with 14 improvements & 53 bug fixes'
  '  * Packages updated (PresentAPL & APLGUI).'
  '  * Meddy now notices when another program changes or removes the open file, and asks what to do.'
