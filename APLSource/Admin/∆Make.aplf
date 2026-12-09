@@ -34,6 +34,8 @@
      {}⎕SE.MakeHelpers.MakeStandAloneRunTimeExe parms
      M←⎕SE.MakeHelpers ⋄ A←M.##.APLTreeUtils2 ⋄ F←M.##.FilesAndDirs
      M.UpdateVersionNumberInInno_ISS(pathToSource,name,'.iss')(2⊃##.Meddy.Version)
+     ⍝ Make sure we use the very latest MarkAPL:
+     ⎕SE.MakeHelpers.##.MarkAPL←#.Meddy.MarkAPL
      {}M.ConvertMarkdownToHtml5 pathToSource∘,¨'Docs\' 'HTML\'
      {}⎕SE.Tatin.LoadPackages'aplteam-Inno'#
      {}pathToSource #.Inno.Run name

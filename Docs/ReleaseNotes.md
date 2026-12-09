@@ -3,6 +3,10 @@
 
 # Release Notes 
 
+## 5.5.0 - 2026-12-08
+
+* New version of MarkAPL (16.1.0) with a number of CSS fixes.
+
 ## 5.4.0 - 2026-11-01
 
 * New version of MarkAPL (16.0.0) is twice as fast and comes with a large list of improvements and bug fixes
@@ -205,6 +209,8 @@
 * Bug fixes:
  
 * #22, #24, #27, #41, #40, #39, #34, #30, #32, #16, #29 fixed.
+
+
 
 
 

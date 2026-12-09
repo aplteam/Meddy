@@ -1,6 +1,6 @@
 ; This script is best executed by Meddy's "Make" utility.
 
-#define MyAppVersion "5.5.0+677"
+#define MyAppVersion "5.5.0+689"
 #define MyAppName "Meddy"
 #define MyAppExeName "Meddy.exe"
 #define MyAppPublisher "Kai Jaeger"
@@ -49,6 +49,10 @@ Root: HKCU64; Subkey: "Software\{#MyAppPublisher}\{#MyAppName}"; ValueType: stri
 Root: HKCU64; Subkey: "Software\{#MyAppPublisher}\{#MyAppName}\Preferences"; ValueType: dword; ValueName: "FirstFlag"; ValueData: 1; Flags: uninsdeletekey
 Root: HKCU64; Subkey: "Software\{#MyAppPublisher}\{#MyAppName}\Preferences"; ValueType: dword; ValueName: "SaveHTML"; ValueData: 1; Flags: uninsdeletekey
 
+[InstallDelete]
+;Type: files; Name: "{app}\old.dll"
+Type: filesandordirs; Name: "{app}\packages"
+
 [Dirs]
 Name: "{commonappdata}\{#MyAppName}"; Permissions: users-modify
 
@@ -72,6 +76,8 @@ Source: {#MyAppIcoName}; DestDir: "{app}";
 Source: "C:\Windows\Fonts\apl385.ttf"; DestDir: "{commonfonts}"; FontInstall: "APL385 Unicode"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "LICENSE"; DestDir: "{app}"
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
+
+
 
 
 [Icons]
